@@ -45,6 +45,8 @@ test("groups: create one with people, add someone later, remove an expense", asy
 });
 
 test("accounts: create one, sign out, sign in; wrong passwords are refused", async ({ page }) => {
+  // Creates a real account, so it runs locally only; live runs would leave accounts behind in production.
+  test.skip(!!process.env.E2E_BASE_URL, "local only");
   const email = `e2e-${Date.now()}@example.com`;
   await page.goto("/?mode=register");
   await page.getByRole("textbox", { name: "Your name" }).fill("Dev Patel");

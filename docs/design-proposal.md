@@ -145,7 +145,11 @@ Nothing in the app needs more than Vercel Hobby and Neon's free tier.
 
 ## 8. Deploy steps
 
-All of these were run on 2026-12-11 unless the report says otherwise.
+Status on 2026-12-11: steps 1 to 4, 6 and 7 are done. The production deployment is live at
+`splitsmart-brown.vercel.app` (the project's generated address), Neon is migrated, the `daily` schedule is active,
+the project is not connected to Git, and the browser suite passes against it (10 passed; the account-creation test
+and the phone-only test are skipped there by design). Step 5, attaching `splitsmart-upi.vercel.app`, was refused by a
+permission check on this machine and is left for the coordinator; after it, run step 6 again.
 
 1. Local checks against the production build: `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm build`, then
    `pnpm test:e2e` (starts `next start -p 3108`, which reads `.env.production.local`, the local Docker database).
@@ -156,5 +160,6 @@ All of these were run on 2026-12-11 unless the report says otherwise.
 4. `npx vercel deploy --prod` (once).
 5. `npx vercel domains add splitsmart-upi.vercel.app splitsmart`, and check that the project's domains have no
    `-git-main-` entry (the project must stay disconnected from GitHub).
-6. `pnpm test:live` (the Playwright suite against `https://splitsmart-upi.vercel.app`).
+6. `pnpm test:live` (the Playwright suite against `https://splitsmart-upi.vercel.app`). The test that creates a real
+   account skips itself on live runs, so reruns never leave accounts in production.
 7. In the Vercel dashboard, Schedules should list `daily` as active in production.
