@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "functions": {
+    "src/app/api/daily/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "daily": {
+      "schedule": "30 0 * * *",
+      "timezone": "Asia/Kolkata",
+      "function": "api/daily"
+    }
+  }
+}
