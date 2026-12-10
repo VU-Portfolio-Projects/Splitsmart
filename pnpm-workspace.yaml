@@ -1,0 +1,7 @@
+nodeLinker: hoisted
+allowBuilds:
+  sharp: true
+  unrs-resolver: false
+  esbuild: true
+  "@parcel/watcher": true
+  "@swc/core": true

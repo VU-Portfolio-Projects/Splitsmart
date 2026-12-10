@@ -1,10 +1,28 @@
-node_modules/
-dist/
-.expo/
-.env
-*.db
-*.db-shm
-*.db-wal
+# dependencies
+/node_modules
 
+# testing
+/coverage
+/test-results/
+/playwright-report/
 
-.env.example
+# next.js
+/.next/
+/out/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
+
+# env files: never commit secrets (the example is the one exception)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
